@@ -1,0 +1,81 @@
+<svg viewBox="-104 -104 208 208" aria-hidden="true">
+  <circle r="100" fill="#fff" />
+  <circle r="98" fill="none" stroke="#1d3fa6" stroke-width="6" />
+  <circle r="74" fill="none" stroke="#dbe2f2" stroke-width="2" />
+
+  @switch (dish()) {
+    @case ('pasta') {
+      <circle r="55" fill="#e9a92b" />
+      @for (a of strands; track a) {
+        <g fill="none" stroke="#ffdc7a" stroke-width="6" [attr.transform]="'rotate(' + a + ')'">
+          <ellipse rx="55" ry="28" />
+          <ellipse rx="38" ry="14" stroke="#f7c64f" />
+        </g>
+      }
+      <g fill="#3f7d3a">
+        <path d="M-4 2C-26-2-32-20-28-32C-12-30-2-18-4 2Z" />
+        <path d="M2 4C6-16 24-22 36-18C34-2 20 8 2 4Z" />
+        <path d="M-2 6C14 14 14 32 6 40C-8 34-12 18-2 6Z" />
+      </g>
+    }
+    @case ('dumplings') {
+      @for (a of sixths; track a) {
+        <g [attr.transform]="'rotate(' + a + ') translate(0 -50)'">
+          <path d="M-25 9C-22-18 22-18 25 9C12 17-12 17-25 9Z" fill="#f6e3bb" stroke="#d5b06c" stroke-width="2" />
+          <path d="M-18 7C-9 13 9 13 18 7C10 3-10 3-18 7Z" fill="#c9812f" />
+          <path d="M-13-7l3 7M-4-10l1 8M5-10l-1 8M14-7l-3 7" stroke="#d5b06c" stroke-width="2" fill="none" />
+        </g>
+      }
+      <circle r="20" fill="#fff" stroke="#1d3fa6" stroke-width="3" />
+      <circle r="15" fill="#5b2a17" />
+      <circle cx="-4" cy="-3" r="3" fill="#6fa84f" /><circle cx="5" cy="4" r="3" fill="#6fa84f" />
+    }
+    @case ('bread') {
+      <circle r="66" fill="#a8622a" />
+      <circle r="57" fill="#c98240" />
+      <g fill="none" stroke="#f7e3bf" stroke-width="7" stroke-linecap="round">
+        <path d="M0-44C10-14 10 14 0 44" />
+        <path d="M-6-18C-20-22-30-30-34-38M-3 4C-20 2-36-6-44-14M-4 26C-18 26-32 20-40 12" />
+        <path d="M14-18C24-22 32-30 35-37M14 4C28 2 38-6 45-13M10 26C22 26 34 20 41 12" />
+      </g>
+    }
+    @case ('curry') {
+      <circle r="68" fill="#d9731a" />
+      <path d="M-66-16A68 68 0 0 1 40-55C30-30-10-34-24-10C-34 6-54 2-66-16Z" fill="#fffaf0" />
+      <g fill="#f3c264">
+        <circle cx="10" cy="22" r="8" /><circle cx="34" cy="8" r="8" /><circle cx="-14" cy="42" r="8" />
+        <circle cx="26" cy="44" r="8" /><circle cx="46" cy="28" r="7" /><circle cx="-34" cy="26" r="7" />
+      </g>
+      <path d="M-8 14C8 2 30-14 52-10" fill="none" stroke="#ffe6c4" stroke-width="5" stroke-linecap="round" />
+      <g fill="#3f7d3a">
+        <path d="M4 32c-10-8-8-18-2-24c8 6 10 16 2 24Z" /><path d="M8 34c2-12 12-16 20-14c0 10-8 18-20 14Z" />
+      </g>
+    }
+    @case ('tacos') {
+      @for (a of [-1, 0, 1]; track a) {
+        <g [attr.transform]="'translate(' + a * 40 + ' ' + a * 6 + ') rotate(12)'">
+          <ellipse rx="20" ry="50" fill="#e8b64c" />
+          <ellipse rx="13" ry="45" fill="#7a3b1e" />
+          <path d="M-6-36l10 8-10 12 11 10-11 12 10 12-9 12" fill="none" stroke="#6fa84f" stroke-width="7" stroke-linejoin="round" />
+          <g fill="#d63a25"><circle cx="5" cy="-22" r="5" /><circle cx="-5" cy="2" r="5" /><circle cx="5" cy="24" r="5" /></g>
+          <g fill="#fff"><circle cx="-4" cy="-30" r="3" /><circle cx="6" cy="8" r="3" /><circle cx="-5" cy="30" r="3" /></g>
+        </g>
+      }
+    }
+    @case ('pie') {
+      <circle r="66" fill="#d9963f" />
+      @for (a of crimps; track a) {
+        <circle cy="-64" r="8" fill="#d9963f" [attr.transform]="'rotate(' + a + ')'" />
+      }
+      <circle r="54" fill="#9c1f2e" />
+      <g stroke="#f0bf6d" stroke-width="12">
+        @for (y of strips; track y) {
+          <path [attr.d]="'M' + -chord(y) + ' ' + y + 'H' + chord(y)" />
+        }
+        @for (x of strips; track x) {
+          <path [attr.d]="'M' + x + ' ' + -chord(x) + 'V' + chord(x)" stroke="#e8ae55" />
+        }
+      </g>
+    }
+  }
+</svg>

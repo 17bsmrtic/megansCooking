@@ -1,0 +1,105 @@
+<section class="hero">
+  <div class="pitch">
+    <h1>Learn a dish by cooking it</h1>
+    <p>Small, hands-on lessons where you make the whole meal yourself, then sit down and eat it.</p>
+    <a class="btn" routerLink="/" fragment="lessons">Pick a lesson</a>
+  </div>
+  <div class="table">
+    <app-plate class="p1" dish="pasta" />
+    <app-plate class="p2" dish="pie" />
+    <app-plate class="p3" dish="dumplings" />
+    <app-plate class="p4" dish="curry" />
+    <app-plate class="p5" dish="tacos" />
+  </div>
+</section>
+
+<section class="lessons" id="lessons">
+  <div class="top">
+    <h2>Upcoming lessons</h2>
+    @if (hasLessons) {
+      <div class="filters" role="group" aria-label="Filter lessons">
+        @for (f of filters; track f.value) {
+          <button type="button" [attr.aria-pressed]="filter() === f.value" (click)="filter.set(f.value)">{{ f.label }}</button>
+        }
+      </div>
+    }
+  </div>
+
+  <ul>
+    @for (lesson of shown(); track lesson.id) {
+      @let left = signups.seatsLeft(lesson);
+      <li>
+        <app-plate [dish]="lesson.dish" />
+        <div class="about">
+          <h3>{{ lesson.title }}</h3>
+          <p>{{ lesson.description }}</p>
+          <p class="fit">
+            {{ lesson.beginner ? 'Good for beginners' : 'Best with some kitchen experience' }}{{ lesson.vegetarian ? ', vegetarian' : '' }}
+          </p>
+        </div>
+        <div class="when">
+          <p class="date">{{ lesson.start | date: 'EEE, MMM d' }}</p>
+          <p>{{ lesson.start | date: 'h:mm a' }} for {{ lesson.hours }} hours</p>
+          <p>{{ lesson.price | currency: 'USD' : 'symbol' : '1.0-2' }} per person</p>
+        </div>
+        <div class="act">
+          @if (left > 0) {
+            <a class="btn" [routerLink]="['/signup', lesson.id]" [attr.aria-label]="'Sign up for ' + lesson.title">Sign up</a>
+            <p [class.few]="left <= 3">{{ left }} {{ left === 1 ? 'seat' : 'seats' }} left</p>
+          } @else {
+            <a class="btn quiet" [routerLink]="['/signup', lesson.id]" [attr.aria-label]="'Join the waitlist for ' + lesson.title">Join waitlist</a>
+            <p>Full</p>
+          }
+        </div>
+      </li>
+    } @empty {
+      <li class="none">
+        @if (hasLessons) {
+          No upcoming lessons match that filter. Choose “All lessons” to see everything.
+        } @else {
+          The next set of lessons isn't scheduled yet. Check back soon.
+        }
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="flow">
+  <h2>What happens at a lesson</h2>
+  <ol>
+    <li>
+      <h3>Watch</h3>
+      <p>Aprons on. You see the tricky part done once, slowly, with time for questions.</p>
+    </li>
+    <li>
+      <h3>Cook</h3>
+      <p>You work at your own station with everything measured out, and get help when you want it.</p>
+    </li>
+    <li>
+      <h3>Eat</h3>
+      <p>Everyone sits down to what they made. The recipe goes home with you.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details>
+      <summary>Do I need to bring anything?</summary>
+      <p>No. Ingredients, tools and aprons are here. Wear closed-toe shoes, and bring a container if you like leftovers.</p>
+    </details>
+    <details>
+      <summary>What if I have an allergy?</summary>
+      <p>Tell us when you sign up. We'll write back before the lesson to say whether we can work around it safely.</p>
+    </details>
+    <details>
+      <summary>Can I sign up with friends?</summary>
+      <p>Yes. One person can reserve up to four seats at once.</p>
+    </details>
+    <details>
+      <summary>When do I pay?</summary>
+      <p>At the lesson. You don't need a card to save your seat.</p>
+    </details>
+  </div>
+</section>

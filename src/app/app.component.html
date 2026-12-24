@@ -1,0 +1,17 @@
+<header>
+  <a class="name" routerLink="/">{{ site.name }}</a>
+  <nav aria-label="Main">
+    <a routerLink="/" fragment="lessons">Lessons</a>
+    <a routerLink="/" fragment="questions">Questions</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  <p class="name">{{ site.name }}</p>
+  <p>{{ site.address }}</p>
+  <p><a [href]="'mailto:' + site.email">{{ site.email }}</a></p>
+</footer>

@@ -1,0 +1,114 @@
+@if (lesson(); as l) {
+  @let saved = done();
+  <div class="page">
+    <div class="work">
+      @if (saved) {
+        <h1 tabindex="-1">{{ saved.waitlist ? "You're on the waitlist" : 'Your seat is saved' }}</h1>
+        @if (saved.waitlist) {
+          <p class="lead">We'll email {{ saved.email }} if a seat opens up for {{ l.title }}.</p>
+        } @else {
+          <p class="lead">See you {{ l.start | date: 'EEEE, MMMM d' }} at {{ l.start | date: 'h:mm a' }}. Please arrive ten minutes early to find a station.</p>
+        }
+        @if (signups.previewMode) {
+          <p class="notice">Preview mode: this signup was saved in this browser only. No one has been notified and no email will be sent.</p>
+        }
+        <div class="next">
+          @if (!saved.waitlist) {
+            <button type="button" class="btn" (click)="addToCalendar()">Add to calendar</button>
+          }
+          <a class="btn quiet" routerLink="/" fragment="lessons">See other lessons</a>
+        </div>
+      } @else {
+        <a class="back" routerLink="/" fragment="lessons">Back to lessons</a>
+        <h1 tabindex="-1">{{ waitlist() ? 'Join the waitlist' : 'Save your seat' }}</h1>
+        <p class="lead">
+          @if (waitlist()) {
+            {{ l.title }} is full. Leave your details and we'll email you if a seat opens.
+          } @else {
+            <strong>{{ l.title }}, {{ l.start | date: 'EEEE, MMMM d' }}.</strong> {{ l.description }}
+          }
+        </p>
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" formControlName="name" autocomplete="name" required
+              [attr.aria-invalid]="bad('name')" [attr.aria-describedby]="bad('name') ? 'name-error' : null">
+            @if (bad('name')) { <p class="error" id="name-error">Enter your name.</p> }
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" autocomplete="email" required
+              [attr.aria-invalid]="bad('email')" [attr.aria-describedby]="bad('email') ? 'email-error' : null">
+            @if (bad('email')) { <p class="error" id="email-error">Enter an email address like name&#64;example.com.</p> }
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone <span>(optional)</span></label>
+            <input id="phone" type="tel" formControlName="phone" autocomplete="tel">
+          </div>
+
+          <div class="field" role="group" aria-labelledby="seats-label">
+            <span class="label" id="seats-label">Seats</span>
+            <div class="stepper">
+              <button type="button" aria-label="One fewer seat" [disabled]="form.controls.seats.value <= 1" (click)="changeSeats(-1)">−</button>
+              <output aria-live="polite">{{ form.controls.seats.value }}</output>
+              <button type="button" aria-label="One more seat" [disabled]="form.controls.seats.value >= maxSeats()" (click)="changeSeats(1)">+</button>
+              <span class="hint">
+                @if (!waitlist()) { {{ seatsLeft() }} left in this lesson }
+              </span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="allergies">Allergies or foods you avoid <span>(optional)</span></label>
+            <textarea id="allergies" rows="3" maxlength="500" formControlName="allergies"></textarea>
+          </div>
+
+          @if (status() === 'failed') {
+            <p class="error" role="alert">
+              Your signup didn't go through. Check your connection and try again, or email
+              <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+            </p>
+          }
+
+          <button type="submit" class="btn" [disabled]="status() === 'sending'">
+            {{ status() === 'sending' ? 'Sending…' : waitlist() ? 'Join waitlist' : 'Save my seat' }}
+          </button>
+        </form>
+      }
+    </div>
+
+    <aside class="ticket" [class.fired]="saved" aria-label="Your ticket">
+      <p class="shop">{{ site.name }}</p>
+      <dl class="head">
+        <div><dt>Date</dt><dd>{{ l.start | date: 'EEE, MMM d' }}</dd></div>
+        <div><dt>Time</dt><dd>{{ l.start | date: 'h:mm' }} to {{ ends() | date: 'h:mm a' }}</dd></div>
+        <div><dt>Seats</dt><dd>{{ saved ? saved.seats : form.controls.seats.value }}</dd></div>
+      </dl>
+      <p class="line dish">{{ l.title }}</p>
+      <p class="line">
+        <span>For</span>
+        <span class="fill">{{ (saved ? saved.name : form.controls.name.value) || 'your name' }}</span>
+      </p>
+      @if (saved ? saved.allergies : form.controls.allergies.value; as avoid) {
+        <p class="line avoid"><span>Avoid</span> <span class="fill">{{ avoid }}</span></p>
+      } @else {
+        <p class="line"></p>
+      }
+      <p class="line"></p>
+      <p class="line total">
+        <span>Due at the lesson</span>
+        <span>{{ l.price * (saved ? saved.seats : form.controls.seats.value) | currency: 'USD' : 'symbol' : '1.0-2' }}</span>
+      </p>
+      @if (saved) { <p class="stamp">{{ saved.waitlist ? 'Waitlist' : 'Saved' }}</p> }
+    </aside>
+  </div>
+} @else {
+  <div class="missing">
+    <h1>That lesson isn't available</h1>
+    <p class="lead">It may have already happened or been taken off the schedule.</p>
+    <a class="btn" routerLink="/" fragment="lessons">See upcoming lessons</a>
+  </div>
+}
